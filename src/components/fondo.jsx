@@ -35,11 +35,11 @@ function Fondo() {
               px-5 py-4 md:px-6 md:py-5
               rounded-2xl shadow-lg text-center
               -mt-14 sm:-mt-16 md:-mt-20
-              max-h-[30vh] sm:max-h-[28vh] md:max-h-[25vh] overflow-auto
-              md:fix-scroll
+              flex items-center justify-center
+              text-box
             `}
           >
-            <p className="text-base sm:text-lg md:text-lg leading-relaxed">
+            <p className="leading-relaxed dynamic-text">
               Somos la <strong>Liga de Radios Escolares Bonaerenses</strong>, una plataforma digital para las
               voces de las y los protagonistas de las emisoras escolares de toda la provincia. Las producciones que suenan en nuestra
               programación surgen gracias al aporte de las y los estudiantes de distintos años junto a sus docentes.
@@ -48,11 +48,30 @@ function Fondo() {
         </div>
       </div>
 
-      {/* 🔧 Corrección del scroll solo entre 770 px y 805 px */}
+      {/* 🔧 Estilos dinámicos para ajustar el texto al contenedor */}
       <style jsx>{`
-        @media (min-width: 770px) and (max-width: 805px) {
-          .fix-scroll {
-            max-height: 25vh !important;
+        .text-box {
+          /* mismo comportamiento que antes, sin scroll */
+          max-height: 30vh;
+          overflow: hidden;
+        }
+
+        /* Texto que se adapta automáticamente a la altura disponible */
+        .dynamic-text {
+          font-size: clamp(0.8rem, 1.8vw, 1.2rem); /* escala fluida */
+          line-height: 1.3;
+        }
+
+        /* Ajuste fino por breakpoints */
+        @media (max-width: 640px) {
+          .dynamic-text {
+            font-size: clamp(0.75rem, 3vw, 1rem);
+          }
+        }
+
+        @media (min-width: 1024px) {
+          .text-box {
+            max-height: 22vh;
           }
         }
       `}</style>
